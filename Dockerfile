@@ -34,7 +34,8 @@ COPY samples ./samples
 # Benchmark inputs only (datasets + corpus); result JSON stays out of the image.
 COPY benchmarks/datasets ./benchmarks/datasets
 COPY benchmarks/corpus ./benchmarks/corpus
-RUN useradd --create-home --uid 10001 appuser \
+# UID 1000 is what Hugging Face Spaces runs containers as; it works on any other host too.
+RUN useradd --create-home --uid 1000 appuser \
     && mkdir -p /app/data \
     && chown -R appuser:appuser /app/data /app/.cache /app/benchmarks
 
